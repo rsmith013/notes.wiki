@@ -20,3 +20,11 @@ Without fancy interfaces like rancher, how to view the logs from a running or re
 
 - `kubectl logs {POD_NAME}`
 - `kubectl logs {POD_NAME} --previous`
+
+### Entering a running container
+
+You can get the container name:
+1. `kubectl get pods`
+2. Find the pod you need `kubectl describe pods {POD_NAME}`
+3. Look for the keys under "Containers"
+- `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
