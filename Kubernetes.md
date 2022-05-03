@@ -1,5 +1,9 @@
 # Kubernetes
 
+## Secrets
+
+### [Mounting secrets as a file](https://www.jeffgeerling.com/blog/2019/mounting-kubernetes-secret-single-file-inside-pod)
+
 ## Kubectl Commands
 
 ## General
