@@ -1,6 +1,21 @@
 # Kubernetes
 
-## Secrets
+## Building a Local Kubernetes Cluster
+
+### Docker Desktop
+
+One of the easiest ways to build a local kubernetes environment is by using [docker desktop](https://www.docker.com/products/docker-desktop/).
+This comes with a check box option to start a kubernetes cluster. It installs `kubectl` as well as setting up the credentials in `~/.kube/config`
+
+#### Enabling ingress
+In order to view applications from outside the cluster, you need 3 things:
+1. `ClusterIP` service to expose the application pods as a service
+2. Ingress resource to route traffic to the service
+3. [Ingress controller](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) to actually perform the routing
+
+## Secrets Management
+
+Kubernetes handles secrets using [Secrets](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/secret-v1/) resource.
 
 ### [Mounting secrets as a file](https://www.jeffgeerling.com/blog/2019/mounting-kubernetes-secret-single-file-inside-pod)
 
