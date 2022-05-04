@@ -43,3 +43,6 @@ You can get the container name:
 2. Find the pod you need `kubectl describe pods {POD_NAME}`
 3. Look for the keys under "Containers"
 - `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
+
+## Kubernetes Development
+[https://github.com/okteto/okteto](https://github.com/okteto/okteto)
