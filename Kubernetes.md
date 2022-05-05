@@ -55,5 +55,8 @@ The default configuration is in `~/.kube/config`, you can add other configs with
 #### Switch between them
 - `kubectl config use-context {CONTEXT_NAME}`
 
+## Kubernetes Dashboard
+- [Octant](https://github.com/vmware-tanzu/octant) - A nice looking dashboard which improves on the standard one and runs outside the cluster using kubeconfig to connect.
+
 ## Kubernetes Development
 [https://github.com/okteto/okteto](https://github.com/okteto/okteto)
