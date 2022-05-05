@@ -47,6 +47,7 @@ You can get the container name:
 ### Config handling
 
 Once you have more than 1 cluster e.g. Cloud service, local dev service, you will want to switch between them as a target.
+The default configuration is in `~/.kube/config`, you can add other configs within the `~/.kube` directory. To have them appear to `kubectl` as a merged document you can use the [`KUBECONFIG` environment variable](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/#the-kubeconfig-environment-variable). A `:` delimited string of config files. Then `kubectl config view` will display the equivalent merge or all the available configs.
 
 #### Get available contexts
 - `kubectl config get-contexts`
