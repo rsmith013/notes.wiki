@@ -21,13 +21,13 @@ Kubernetes handles secrets using [Secrets](https://kubernetes.io/docs/reference/
 
 ## Kubectl Commands
 
-## General
+### General
 - `kubectl {verb (get|describe)} {object (pods|secrets|deployments|services...)}`
 
-#### Use JSON Path to extract a single element
+### Use JSON Path to extract a single element
 - `kubectl get {object (pods|secrets|deployments|services...)} {object name} --output jsonpath="{.path.to.object}"`
 
-#### View the resource manifest
+### View the resource manifest
 - `kubectl get {object (pods|secrets|deployments|services...)} {object name} --output yaml`
 
 ### Container Logs
@@ -43,6 +43,16 @@ You can get the container name:
 2. Find the pod you need `kubectl describe pods {POD_NAME}`
 3. Look for the keys under "Containers"
 - `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
+
+### Config handling
+
+Once you have more than 1 cluster e.g. Cloud service, local dev service, you will want to switch between them as a target.
+
+#### Get available contexts
+- `kubectl config get-contexts`
+
+#### Switch between them
+- `kubectl config use-context {CONTEXT_NAME}`
 
 ## Kubernetes Development
 [https://github.com/okteto/okteto](https://github.com/okteto/okteto)
