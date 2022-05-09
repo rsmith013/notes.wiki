@@ -44,6 +44,10 @@ You can get the container name:
 3. Look for the keys under "Containers"
 - `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
 
+### Starting a debug container within the cluster
+
+`kubectl run -it --rm debug --image busybox --restart=Never -- sh`
+
 ### Config handling
 
 Once you have more than 1 cluster e.g. Cloud service, local dev service, you will want to switch between them as a target.
