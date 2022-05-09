@@ -59,6 +59,11 @@ The default configuration is in `~/.kube/config`, you can add other configs with
 #### Switch between them
 - `kubectl config use-context {CONTEXT_NAME}`
 
+### Rolling back deployments
+Kubernetes store successive deployments as replicaSets. By default the previous 10 replicaSets are stored. If a new update introduces a regression in behaviour, the application can be rolled back to a previous/working replicaSet.
+
+https://learnk8s.io/kubernetes-rollbacks
+
 ## Kubernetes Dashboard
 - [Octant](https://github.com/vmware-tanzu/octant) - A nice looking dashboard which improves on the standard one and runs outside the cluster using kubeconfig to connect.
 
