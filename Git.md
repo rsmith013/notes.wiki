@@ -11,3 +11,20 @@ You can use a global `.gitignore` to catch those files without extending the pro
 
 Git crypt can be used to encrypt files in a git repo
 
+1. Install git-crypt `brew install git-crypt`
+2. Setup git-crypt for repo
+   ```bash
+      cd repo
+      git-crypt init
+   ```
+3. Create `.gitattributes` file
+   ```
+      secretfile filter=git-crypt diff=git-crypt
+      *.key filter=git-crypt diff=git-crypt
+      secretdir/** filter=git-crypt diff=git-crypt
+   ```
+4. Export key base64 format for CI
+   `git-crypt export-key - | base64 | pbcopy
+5. Unlock with
+   `git-crypt unlock
+
