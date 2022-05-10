@@ -24,7 +24,7 @@ Git crypt can be used to encrypt files in a git repo
       secretdir/** filter=git-crypt diff=git-crypt
    ```
 4. Export key base64 format for CI
-   - `git-crypt export-key - | base64 | pbcopy
+   - `git-crypt export-key - | base64 | pbcopy`
 5. Unlock with`git-crypt unlock`
    - `echo "{key}" | base64 -d | git-crypt unlock`
 
