@@ -1,19 +1,17 @@
-# Kubernetes
+# Building a Local Kubernetes Cluster
 
-## Building a Local Kubernetes Cluster
-
-### Docker Desktop
+## Docker Desktop
 
 One of the easiest ways to build a local kubernetes environment is by using [docker desktop](https://www.docker.com/products/docker-desktop/).
 This comes with a check box option to start a kubernetes cluster. It installs `kubectl` as well as setting up the credentials in `~/.kube/config`
 
-#### Enabling ingress
+### Enabling ingress
 In order to view applications from outside the cluster, you need 3 things:
 1. `ClusterIP` service to expose the application pods as a service
 2. Ingress resource to route traffic to the service
 3. [Ingress controller](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) to actually perform the routing
 
-#### Enabling a local repository
+### Enabling a local repository
 
 ```bash
 # Add the repo
@@ -27,30 +25,30 @@ export ADDRESS=$(kubectl get --namespace registry services -o jsonpath="{.items[
 echo http://$ADDRESS:$NODE_PORT
 ```
 
-## Secrets Management
+# Secrets Management
 
 Kubernetes handles secrets using [Secrets](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/secret-v1/) resource.
 
-### [Mounting secrets as a file](https://www.jeffgeerling.com/blog/2019/mounting-kubernetes-secret-single-file-inside-pod)
+## [Mounting secrets as a file](https://www.jeffgeerling.com/blog/2019/mounting-kubernetes-secret-single-file-inside-pod)
 
-## Kubectl Commands
+# Kubectl Commands
 
-### General
+## General
 - `kubectl {verb (get|describe)} {object (pods|secrets|deployments|services...)}`
 
-### Use JSON Path to extract a single element
+## Use JSON Path to extract a single element
 - `kubectl get {object (pods|secrets|deployments|services...)} {object name} --output jsonpath="{.path.to.object}"`
 
-### View the resource manifest
+## View the resource manifest
 - `kubectl get {object (pods|secrets|deployments|services...)} {object name} --output yaml`
 
-### Container Logs
+## Container Logs
 Without fancy interfaces like rancher, how to view the logs from a running or recently exited container
 
 - `kubectl logs {POD_NAME}`
 - `kubectl logs {POD_NAME} --previous`
 
-### Entering a running container
+## Entering a running container
 
 You can get the container name:
 1. `kubectl get pods`
@@ -58,28 +56,28 @@ You can get the container name:
 3. Look for the keys under "Containers"
 - `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
 
-### Starting a debug container within the cluster
+## Starting a debug container within the cluster
 
 `kubectl run -it --rm debug --image busybox --restart=Never -- sh`
 
-### Config handling
+## Config handling
 
 Once you have more than 1 cluster e.g. Cloud service, local dev service, you will want to switch between them as a target.
 The default configuration is in `~/.kube/config`, you can add other configs within the `~/.kube` directory. To have them appear to `kubectl` as a merged document you can use the [`KUBECONFIG` environment variable](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/#the-kubeconfig-environment-variable). A `:` delimited string of config files. Then `kubectl config view` will display the equivalent merge or all the available configs.
 
-#### Get available contexts
+### Get available contexts
 - `kubectl config get-contexts`
 
-#### Switch between them
+### Switch between them
 - `kubectl config use-context {CONTEXT_NAME}`
 
-### Rolling back deployments
+## Rolling back deployments
 Kubernetes store successive deployments as replicaSets. By default the previous 10 replicaSets are stored. If a new update introduces a regression in behaviour, the application can be rolled back to a previous/working replicaSet.
 
 https://learnk8s.io/kubernetes-rollbacks
 
-## Kubernetes Dashboard
+# Kubernetes Dashboard
 - [Octant](https://github.com/vmware-tanzu/octant) - A nice looking dashboard which improves on the standard one and runs outside the cluster using kubeconfig to connect.
 
-## Kubernetes Development
+# Kubernetes Development
 [https://github.com/okteto/okteto](https://github.com/okteto/okteto)
