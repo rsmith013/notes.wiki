@@ -1,8 +1,6 @@
-# AWS
+# AWS CLI
 
-## AWS CLI
-
-### Get Access ID and Secret
+## Get Access ID and Secret
 
 Useful way to get your access key and secret using the CLI
 
