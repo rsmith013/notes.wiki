@@ -13,6 +13,20 @@ In order to view applications from outside the cluster, you need 3 things:
 2. Ingress resource to route traffic to the service
 3. [Ingress controller](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) to actually perform the routing
 
+#### Enabling a local repository
+
+```bash
+# Add the repo
+helm repo add twuni https://helm.twun.io
+
+# Install the registry using a LoadBalancer Service to expose the registry
+helm upgrade --install registry twuni/docker-registry --namespace registry --create-namespace --set service.type=NodePort
+
+export NODE_PORT=$(kubectl get --namespace registry -o jsonpath="{.spec.ports[0].nodePort}" services registry-docker-registry)
+export ADDRESS=$(kubectl get --namespace registry services -o jsonpath="{.items[0].status.loadBalancer.ingress[0].hostname}")
+echo http://$ADDRESS:$NODE_PORT
+```
+
 ## Secrets Management
 
 Kubernetes handles secrets using [Secrets](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/secret-v1/) resource.
