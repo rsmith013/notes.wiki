@@ -8,3 +8,33 @@ https://helm-playground.com/ offers live helm template debugging.
 
 There might be some useful cases for generating a random, default secret value but where that value should not change with upcoming releases.
 This can be achieved using the [helm lookup function](https://helm.sh/docs/chart_template_guide/functions_and_pipelines/#using-the-lookup-function). An example can be found [here](https://github.com/sankalp-r/helm-charts-examples/blob/main/sample_chart/templates/secret.yaml)
+
+## Creating a configMap to contain a script
+https://suraj.io/post/use-configmap-for-scripts/
+
+Look at this new directory structure. There is no Dockerfile. It is because the script does not need anything other than built-in stuff from a container image if you need specific packages to be installed then build a container image. Also, see that the script run.sh is moved to scripts directory in the helm chart.
+
+```
+.
+└── echoscript
+    ├── Chart.yaml
+    ├── scripts
+    │   └── run.sh
+    ├── templates
+    │   ├── configmap.yaml
+    │   └── deployment.yaml
+    └── values.yaml
+```
+
+3 directories, 5 files
+There is a new configuration file called configmap.yaml. Look at the contents of that file:
+
+```bash
+$ cat echoscript/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scripts-configmap
+data:
+{{ (.Files.Glob "scripts/run.sh").AsConfig | indent 2 }}
+```
