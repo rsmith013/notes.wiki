@@ -76,8 +76,24 @@ Kubernetes store successive deployments as replicaSets. By default the previous 
 
 https://learnk8s.io/kubernetes-rollbacks
 
+## Deleting stuck namespaces
+
+Sometimes namespaces can get stuck deleting. Often it is because there is some resource remaining which is preventing deletion. It is best to deal with this first. You can check what this is using.
+
+`kubectl get namespaces ${NAMESPACE}`
+
+If you wish to nuke it you can follow these steps:
+
+1. Download the namespace config in json format `kubectl get namespace ${NAMESPACE} -o json > namespace.json
+2. Remove the finalizers from the finalizers list (vi or whatever editor)
+3. Re-upload the resource to the API. `kubectl replace --raw "/api/v1/namespaces/${NAMESPACE}/finalize" -f namespace.json`
+
+This should clear it.
+_Instructions from: https://programming.vip/docs/how-to-completely-delete-the-namespace-that-has-been-stuck-in-terminating-in-eks.html_
+
 # Kubernetes Dashboard
 - [Octant](https://github.com/vmware-tanzu/octant) - A nice looking dashboard which improves on the standard one and runs outside the cluster using kubeconfig to connect.
+- [Lens](https://k8slens.dev/) - Nice looking desktop application. Cleaner UI than Octant but can be less obvious to find some of the debug information.
 
 # Kubernetes Development
 [https://github.com/okteto/okteto](https://github.com/okteto/okteto)
