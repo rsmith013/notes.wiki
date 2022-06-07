@@ -84,7 +84,7 @@ Sometimes namespaces can get stuck deleting. Often it is because there is some r
 
 If you wish to nuke it you can follow these steps:
 
-1. Download the namespace config in json format `kubectl get namespace ${NAMESPACE} -o json > namespace.json
+1. Download the namespace config in json format `kubectl get namespace ${NAMESPACE} -o json > namespace.json`
 2. Remove the finalizers from the finalizers list (vi or whatever editor)
 3. Re-upload the resource to the API. `kubectl replace --raw "/api/v1/namespaces/${NAMESPACE}/finalize" -f namespace.json`
 
