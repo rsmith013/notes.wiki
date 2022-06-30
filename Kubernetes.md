@@ -56,6 +56,11 @@ You can get the container name:
 3. Look for the keys under "Containers"
 - `kubectl exec -it {POD_NAME} -c {CONTAINER_NAME} -- bash`
 
+## Check deployment status
+Blocking command which waits for successful rollout.
+
+`kubectl rollout status deployment/{DEPLOYMENT_NAME} -n {NAMESPACE}`
+
 ## Starting a debug container within the cluster
 
 `kubectl run -it --rm debug --image busybox --restart=Never -- sh`
