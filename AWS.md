@@ -1,4 +1,4 @@
-## AWS CLI
+# AWS CLI
 
 ## Get Access ID and Secret
 
@@ -9,9 +9,9 @@ aws configure get aws_access_key_id
 aws configure get aws_secret_access_key
 ```
 
-## AWS Batch
+# AWS Batch
 
-### Fargate
+## Fargate
 
 When using AWS Fargate, make sure to set a public IP address so that Fargate can access the internet to pull down docker images.
 
