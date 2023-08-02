@@ -13,6 +13,10 @@ aws configure get aws_secret_access_key
 
 ## Fargate
 
+Make use of [Fargate](https://docs.aws.amazon.com/AmazonECS/latest/userguide/what-is-fargate.html) for serverless batch jobs.
+
+[When to use Fargate](https://docs.aws.amazon.com/batch/latest/userguide/fargate.html#when-to-use-fargate)
+
 ### CPU Memory Configuration not valid
 
 Farget has very specific values for CPU and MEMORY that it will accept. There is a lookup table [here](https://docs.aws.amazon.com/AmazonECS/latest/userguide/fargate-task-defs.html)
