@@ -13,25 +13,31 @@ aws configure get aws_secret_access_key
 
 ## Cross account Assume Role
 
-To assume roles in another account, that role must have a trust relationship that allows assume role by the root user *and* the target user.
+To allow a user in primary account to assume a role in the secondary account, that role must have a trust relationship that allows `sts:AssumeRole` by the primary account user **and** the user must have permission to assume the role in the secondary account.
 e.g.
 ```json
+# Trust Relationship
 {
     "Version": "2012-10-17",
     "Statement": [
         {
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::{source_account}:root"
-            },
-            "Action": "sts:AssumeRole"
-        },
-        {
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::{source_account}:user/{target_user}"
+                "AWS": "arn:aws:iam::{primary_account}:user/{primary_account_user}"
             },
             "Action": "sts:AssumeRole",
+        }
+    ]
+}
+
+# User Permissions
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "sts:AssumeRole",
+            "Resource": "arn:aws:iam::{secondary_account}:role/{secondary_account_role}"
         }
     ]
 }
