@@ -9,6 +9,34 @@ aws configure get aws_access_key_id
 aws configure get aws_secret_access_key
 ```
 
+# AWS IAM
+
+## Cross account Assume Role
+
+To assume roles in another account, that role must have a trust relationship that allows assume role by the root user *and* the target user.
+e.g.
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{source_account}:root"
+            },
+            "Action": "sts:AssumeRole"
+        },
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{source_account}:user/{target_user}"
+            },
+            "Action": "sts:AssumeRole",
+        }
+    ]
+}
+```
+
 # AWS Batch
 
 ## Fargate
