@@ -38,3 +38,18 @@ metadata:
 data:
 {{ (.Files.Glob "scripts/run.sh").AsConfig | indent 2 }}
 ```
+
+## Deployments
+
+### Getting deployment history
+It can be useful to get a deployment history, by default, k8s stores the last 10
+
+```bash
+helm history <chart_name> -n <namespace>
+```
+
+### Inspecting previous deployment state
+If you want to know what the rendered helm template looks like for previous deployments
+```bash
+helm get all -n <namespace> --revision=<revision_no> <chart_name>
+```
