@@ -45,6 +45,50 @@ e.g.
 
 # AWS Batch
 
+## EC2
+
+### Permissions
+
+The execution role needs permissions to register EC2 instances with ECS to form a resource pool.
+
+
+```
+data "aws_iam_policy" "ec2_container_service" {
+  name = "AmazonEC2ContainerServiceforEC2Role"
+}
+
+resource "aws_iam_role" "execution-role" {
+  name        = "execution-role"
+  description = "Allows Batch to create and manage AWS resources on your behalf."
+  assume_role_policy = jsonencode({
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Effect" : "Allow",
+        "Principal" : {
+          "Service" : [
+            "ec2.amazonaws.com",
+            "ecs.amazonaws.com",
+            "ecs-tasks.amazonaws.com",
+            "batch.amazonaws.com",
+            "scheduler.amazonaws.com"
+          ]
+        },
+        "Action" : "sts:AssumeRole"
+      }
+    ]
+  })
+
+  managed_policy_arns = [data.aws_iam_policy.ec2_container_service.arn]
+
+  tags = var.tags
+
+}
+```
+
+### Logging
+The start up logs for the ECS agent are found in `/var/log/ecs/ecs-agent.log`. This can be useful for finding permissions issues with ECR or other issues in the startup process.
+
 ## Fargate
 
 Make use of [Fargate](https://docs.aws.amazon.com/AmazonECS/latest/userguide/what-is-fargate.html) for serverless batch jobs.
