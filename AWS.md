@@ -45,6 +45,13 @@ e.g.
 
 # AWS Batch
 
+## Cancelling Lots of Runnable Jobs
+```
+aws batch list-jobs --job-queue <queue-arn>  --job-status RUNNABLE --query 'jobSummaryList[*].jobId' | jq -r @sh | tr -s "[:space:]" "\n" | sed s/"'"/""/g | xargs -I % aws batch cancel-job --job-id % --reason "<reason>"
+```
+
+List all the jobs with status RUNNABLE and output the JobID | convert json array to space separated string | convert space to \n | strip off the "'" character | pass each id to the cancel job command
+
 ## EC2
 
 ### Permissions
