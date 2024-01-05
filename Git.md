@@ -29,4 +29,4 @@ Git crypt can be used to encrypt files in a git repo
 # Searching for deleted code
 Sometimes something has gone missing but you don't know when it was removed. You can search using this handy command:
 
-`git log -S'missingtext' /path/to/file`
+```git log -S'missingtext' /path/to/file```
