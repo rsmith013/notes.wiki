@@ -26,3 +26,6 @@ Git crypt can be used to encrypt files in a git repo
 5. Unlock with`git-crypt unlock`
    - `echo "{key}" | base64 -d | git-crypt unlock`
 
+# Searching for deleted code
+Sometimes something has gone missing but you don't know when it was removed. You can search using this hand command:
+`git log -S'missingtext' /path/to/file`
