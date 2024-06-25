@@ -87,6 +87,8 @@ Sometimes namespaces can get stuck deleting. Often it is because there is some r
 
 `kubectl get namespaces ${NAMESPACE}`
 
+Via Lens or other editing interface, edit the stuck resource to set the finalizers to `[]`, this will allow it to be deleted and then the namespace should finish deleting by itself.
+
 If you wish to nuke it you can follow these steps:
 
 1. Download the namespace config in json format `kubectl get namespace ${NAMESPACE} -o json > namespace.json`
