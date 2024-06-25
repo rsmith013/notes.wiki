@@ -31,6 +31,13 @@ Kubernetes handles secrets using [Secrets](https://kubernetes.io/docs/reference/
 
 ## [Mounting secrets as a file](https://www.jeffgeerling.com/blog/2019/mounting-kubernetes-secret-single-file-inside-pod)
 
+# Workload Resources
+
+## Limits and Requests
+The request is used during scheduling and represents the guaranteed resources available to the workload. Be that CPU or Memory. The workload is allowed to consume more from the available resource pool (Total - Requested) of a node for bursty workloads. It is *not recommended* to set limits for CPU as this may throttle your application. If you are regularly exceeding the requested amount, you likely need higher request and if you find workloads competing, you need a higher request.
+
+Memory limits help to tame badly behaving apps and force them to restart. If Memory usage goes above the limit, the pod will be terminated. If there is resource pressure, k8s will look for pods working outside their requested range and will terminate them to make space. In some cases it might make sense to set the request and limit to be equal so that the pod is guaranteed a certain level or resource.
+
 # Kubectl Commands
 
 ## General
