@@ -43,6 +43,9 @@ e.g.
 }
 ```
 
+## Cross Account OIDC
+For EKS you might want to be able to make use of resources from one account in another using OIDC. To do this you need to setup a proxy OIDC provider in the target account that your resources can have federated access to. Then allow the target resource assume role permissions from the federated OIDC provider in the target account.
+
 # AWS Batch
 
 ## Cancelling Lots of Runnable Jobs
