@@ -72,6 +72,9 @@ Blocking command which waits for successful rollout.
 
 `kubectl run -it --rm debug --image busybox --restart=Never -- sh`
 
+`kubectl debug <podname> --image=busybox --attach`
+https://kubernetes.io/docs/reference/kubectl/generated/kubectl_debug/
+
 ## Config handling
 
 Once you have more than 1 cluster e.g. Cloud service, local dev service, you will want to switch between them as a target.
