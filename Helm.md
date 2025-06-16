@@ -41,6 +41,13 @@ data:
 
 ## Deployments
 
+### Getting a diff before push
+Using the plugin [helm-diff](https://github.com/databus23/helm-diff?tab=readme-ov-file) you can get a comparison between current state and the changes from the helm chart. Useful to verify what changes are about to be made.
+
+```bash
+helm diff <command>
+```
+
 ### Getting deployment history
 It can be useful to get a deployment history, by default, k8s stores the last 10
 
