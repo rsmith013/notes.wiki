@@ -123,3 +123,9 @@ resource "aws_batch_job_definition" "indexer" {
     ...
 }
 ```
+
+# AWS EKS
+
+## Autoscaling
+
+Autoscaling via the [cluster autoscaler](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/cloudprovider/aws/README.md) is straightforward. There are some gotchas. If you want to scale to 0, you need to add tags to the **autoscaling group** to let the autoscaler know what resources the nodes will have, e.g. disk space or labels etc. At the moment, the [EKS Managed Node group](https://registry.terraform.io/modules/terraform-aws-modules/eks/aws/19.15.2/examples/eks_managed_node_group) from terraform tags the launch template but not the autoscaling group, leading to pods not triggering scale up.
