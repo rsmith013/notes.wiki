@@ -1,4 +1,8 @@
 
+## Multi account deployment with make method
+https://github.com/cobusbernard/hashitalks-africa-demo/tree/master
+
+This worked well at first, but as the projects grew in size, I started having issues where my network would get interrupted making the plan/apply phase very slow and stopping me from using the internet in the background to keep working. This was on an M1 mac but none of my colleagues experienced the same issue. It was solved completely by using docker 🤷 
 
 ## Multi-account deployment with Docker Compose
 
